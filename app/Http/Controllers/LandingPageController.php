@@ -1128,6 +1128,19 @@ $heroEyebrow = match ($ag) {
                     'description' => 'Following Haven, Athlon and The Wilds, Aldar is preparing another Dubai community featuring villas and townhouses near Dubai Silicon Oasis, in partnership with Dubai Holding. The launch is expected before the end of 2026.',
                 ],
             ],
+
+            'dg' => [
+    'hero' => [
+        'eyebrow' => 'NOW NAMED · THE GROUNDS BY ALDAR · LAUNCHING DECEMBER',
+        'headline' => 'The Grounds by Aldar – Register for Launch Prices',
+        'description' => 'Discover Aldar’s new townhouse and villa community near Dubai Silicon Oasis. Register your interest to receive launch prices, floor plans and payment plan details before the official launch.',
+    ],
+    'overview' => [
+        'eyebrow' => 'THE GROUNDS BY ALDAR',
+        'title' => 'Register for The Grounds by Aldar',
+        'description' => 'Be among the first to receive launch prices, floor plans and payment plan details for Aldar and Dubai Holding’s upcoming townhouse and villa community near Dubai Silicon Oasis.',
+    ],
+],
         ];
 
         if (isset($adGroupContent[$adGroup])) {
