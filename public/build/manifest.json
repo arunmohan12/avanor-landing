@@ -83,7 +83,7 @@
     "src": "node_modules/intl-tel-input/dist/img/flags@2x.webp"
   },
   "resources/css/app.css": {
-    "file": "assets/app-DYP0GoaX.css",
+    "file": "assets/app-C3vY2N9j.css",
     "name": "app",
     "names": [
       "app.css"
@@ -539,6 +539,12 @@
     "file": "assets/map-PNaWZZqP.js",
     "name": "map",
     "src": "resources/js/map.js",
+    "isEntry": true
+  },
+  "resources/js/palm-springs-map.js": {
+    "file": "assets/palm-springs-map-BvXLP0i-.js",
+    "name": "palm-springs-map",
+    "src": "resources/js/palm-springs-map.js",
     "isEntry": true
   }
 }

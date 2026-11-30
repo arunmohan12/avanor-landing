@@ -43,6 +43,7 @@ export default defineConfig({
                   'resources/js/landing/aldar-new.js',
                   'resources/js/landing/bay-estate.js',
                   'resources/js/landing/palm-springs.js',
+                  'resources/js/palm-springs-map.js',
                   'resources/js/landing/hayat.js',
                   'resources/js/landing/ora.js',
             ],
