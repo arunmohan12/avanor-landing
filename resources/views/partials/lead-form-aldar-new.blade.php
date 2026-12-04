@@ -4,35 +4,29 @@
     $propertyId = $propertyId ?? null;
     $developerId = $developerId ?? null;
 
-    $heading = $heading ?? 'Register for Launch Details';
+    $heading = $heading ?? 'Get The Grounds price list';
+    $description = $description ?? '';
 
-    $description = $description
-        ?? '';
-
-    $buttonText =  'Register My Interest';
+    $buttonText = $buttonText ?? 'Get the Price List';
 
     $source = $source ?? 'auto_popup';
 @endphp
-
 
 <div class="avanor-lead-form">
 
     <div class="avanor-lead-form-header">
 
         <div class="landing-about-v2-eyebrow">
-             ENQUIRY
+            ENQUIRY
         </div>
 
         <h3 class="title">
             {{ $heading }}
         </h3>
 
-        <p>
-            {{ $description }}
-        </p>
+        <p>{{ $description }}</p>
 
     </div>
-
 
     @if (session('lead_success'))
         <div class="avanor-lead-success">
@@ -40,6 +34,11 @@
         </div>
     @endif
 
+    @error('form')
+        <div class="avanor-lead-error">
+            {{ $message }}
+        </div>
+    @enderror
 
     <form
         id="{{ $formId }}"
@@ -50,91 +49,34 @@
 
         @csrf
 
-
         {{-- Context --}}
 
         @if ($propertyId)
-            <input
-                type="hidden"
-                name="property_id"
-                value="{{ $propertyId }}"
-            >
+            <input type="hidden" name="property_id" value="{{ $propertyId }}">
         @endif
 
         @if ($developerId)
-            <input
-                type="hidden"
-                name="developer_id"
-                value="{{ $developerId }}"
-            >
+            <input type="hidden" name="developer_id" value="{{ $developerId }}">
         @endif
 
+        <input type="hidden" name="source" value="{{ $source }}">
+        <input type="hidden" name="page_url" value="{{ url()->full() }}">
 
-        <input
-            type="hidden"
-            name="source"
-            value="{{ $source }}"
-        >
+        {{-- Campaign Tracking --}}
 
-        <input
-            type="hidden"
-            name="page_url"
-            value="{{ url()->full() }}"
-        >
-
-
-        {{-- Campaign tracking --}}
-
-        <input
-            type="hidden"
-            name="utm_source"
-            value="{{ request('utm_source') }}"
-        >
-
-        <input
-            type="hidden"
-            name="utm_medium"
-            value="{{ request('utm_medium') }}"
-        >
-
-        <input
-            type="hidden"
-            name="utm_campaign"
-            value="{{ request('utm_campaign') }}"
-        >
-
-        <input
-            type="hidden"
-            name="utm_content"
-            value="{{ request('utm_content') }}"
-        >
-
-        <input
-            type="hidden"
-            name="utm_term"
-            value="{{ request('utm_term') }}"
-        >
-
-        <input
-            type="hidden"
-            name="gclid"
-            value="{{ request('gclid') }}"
-        >
-
-        <input
-            type="hidden"
-            name="fbclid"
-            value="{{ request('fbclid') }}"
-        >
-
+        @foreach (['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'gclid', 'fbclid'] as $parameter)
+            <input
+                type="hidden"
+                name="{{ $parameter }}"
+                value="{{ request($parameter) }}"
+            >
+        @endforeach
 
         {{-- Full Name --}}
 
         <div class="avanor-lead-field">
 
-            <label for="{{ $formId }}-name">
-                Full Name
-            </label>
+            <label for="{{ $formId }}-name">Full Name</label>
 
             <input
                 type="text"
@@ -147,48 +89,38 @@
             >
 
             @error('name')
-            <span class="avanor-lead-error">
-                    {{ $message }}
-                </span>
+                <span class="avanor-lead-error">{{ $message }}</span>
             @enderror
 
         </div>
-
 
         {{-- Phone --}}
 
         <div class="avanor-lead-field">
 
-            <label for="{{ $formId }}-phone">
-                Phone / WhatsApp
-            </label>
+            <label for="{{ $formId }}-phone">Phone</label>
 
             <input
                 type="tel"
                 id="{{ $formId }}-phone"
                 name="phone"
                 value="{{ old('phone') }}"
-                placeholder="Mobile Number"
+                placeholder="50 123 4567"
                 autocomplete="tel"
                 required
             >
 
             @error('phone')
-            <span class="avanor-lead-error">
-                    {{ $message }}
-                </span>
+                <span class="avanor-lead-error">{{ $message }}</span>
             @enderror
 
         </div>
-
 
         {{-- Email --}}
 
         <div class="avanor-lead-field">
 
-            <label for="{{ $formId }}-email">
-                Email Address
-            </label>
+            <label for="{{ $formId }}-email">Email</label>
 
             <input
                 type="email"
@@ -197,22 +129,21 @@
                 value="{{ old('email') }}"
                 placeholder="Enter your email address"
                 autocomplete="email"
+                required
             >
 
             @error('email')
-            <span class="avanor-lead-error">
-                    {{ $message }}
-                </span>
+                <span class="avanor-lead-error">{{ $message }}</span>
             @enderror
 
         </div>
 
-
-                {{-- Interested In --}}
+        {{-- I am a --}}
 
         <div class="avanor-lead-field">
+
             <label for="{{ $formId }}-interested-in">
-                Interested In
+                I am a
             </label>
 
             <select
@@ -221,32 +152,35 @@
                 required
             >
                 <option value="" disabled {{ old('interested_in') ? '' : 'selected' }}>
-                    Select property type
+                    Select an option
                 </option>
 
-                <option value="Villa" {{ old('interested_in') === 'Villa' ? 'selected' : '' }}>
-                    Villa
-                </option>
-
-                <option value="Townhouse" {{ old('interested_in') === 'Townhouse' ? 'selected' : '' }}>
-                    Townhouse
-                </option>
-
-                <option value="Not sure yet" {{ old('interested_in') === 'Not sure yet' ? 'selected' : '' }}>
-                    Not sure yet
-                </option>
+                @foreach ([
+                    'Home buyer',
+                    'Investor',
+                    'Real estate agent',
+                ] as $option)
+                    <option
+                        value="{{ $option }}"
+                        {{ old('interested_in') === $option ? 'selected' : '' }}
+                    >
+                        {{ $option }}
+                    </option>
+                @endforeach
             </select>
 
             @error('interested_in')
                 <span class="avanor-lead-error">{{ $message }}</span>
             @enderror
+
         </div>
 
-        {{-- Bedrooms --}}
+        {{-- Home Type --}}
 
         <div class="avanor-lead-field">
+
             <label for="{{ $formId }}-bedroom-type">
-                Bedrooms
+                Home Type
             </label>
 
             <select
@@ -255,34 +189,36 @@
                 required
             >
                 <option value="" disabled {{ old('bedroom_type') ? '' : 'selected' }}>
-                    Select bedrooms
+                    Select home type
                 </option>
 
-                <option value="3 Bedrooms" {{ old('bedroom_type') === '3 Bedrooms' ? 'selected' : '' }}>
-                    3 Bedrooms
-                </option>
-
-                <option value="4 Bedrooms" {{ old('bedroom_type') === '4 Bedrooms' ? 'selected' : '' }}>
-                    4 Bedrooms
-                </option>
-
-                <option value="5+" {{ old('bedroom_type') === '5+' ? 'selected' : '' }}>
-                    5+
-                </option>
-
-                <option value="Not sure yet" {{ old('bedroom_type') === 'Not sure yet' ? 'selected' : '' }}>
-                    Not sure yet
-                </option>
+                @foreach ([
+                    '3-bed townhouse',
+                    '4-bed townhouse',
+                    '4-bed twin villa',
+                    '3-bed standalone villa',
+                    '4-bed standalone villa',
+                    'Not sure yet',
+                ] as $option)
+                    <option
+                        value="{{ $option }}"
+                        {{ old('bedroom_type') === $option ? 'selected' : '' }}
+                    >
+                        {{ $option }}
+                    </option>
+                @endforeach
             </select>
 
             @error('bedroom_type')
                 <span class="avanor-lead-error">{{ $message }}</span>
             @enderror
+
         </div>
 
         {{-- Budget --}}
 
         <div class="avanor-lead-field">
+
             <label for="{{ $formId }}-budget">
                 Budget
             </label>
@@ -296,63 +232,63 @@
                     Select your budget
                 </option>
 
-                <option value="Under AED 3M" {{ old('budget') === 'Under AED 3M' ? 'selected' : '' }}>
-                    Under AED 3M
-                </option>
-
-                <option value="AED 3–5M" {{ old('budget') === 'AED 3–5M' ? 'selected' : '' }}>
-                    AED 3–5M
-                </option>
-
-                <option value="AED 5–8M" {{ old('budget') === 'AED 5–8M' ? 'selected' : '' }}>
-                    AED 5–8M
-                </option>
-
-                <option value="AED 8M+" {{ old('budget') === 'AED 8M+' ? 'selected' : '' }}>
-                    AED 8M+
-                </option>
+                @foreach ([
+                    'Under AED 3M',
+                    'AED 3–4M',
+                    'AED 4–5M',
+                    'AED 5M+',
+                ] as $option)
+                    <option
+                        value="{{ $option }}"
+                        {{ old('budget') === $option ? 'selected' : '' }}
+                    >
+                        {{ $option }}
+                    </option>
+                @endforeach
             </select>
 
             @error('budget')
                 <span class="avanor-lead-error">{{ $message }}</span>
             @enderror
-        </div>
 
+        </div>
 
         {{-- Purchase Timeline --}}
 
-<div class="avanor-lead-field">
-    <label for="{{ $formId }}-purchase-timeline">
-        Purchase Timeline
-    </label>
+        <div class="avanor-lead-field">
 
-    <select
-        id="{{ $formId }}-purchase-timeline"
-        name="purchase_timeline"
-        required
-    >
-        <option value="" disabled {{ old('purchase_timeline') ? '' : 'selected' }}>
-            Select your purchase timeline
-        </option>
+            <label for="{{ $formId }}-purchase-timeline">
+                When are you planning to buy?
+            </label>
 
-        <option value="Ready to book at launch" {{ old('purchase_timeline') === 'Ready to book at launch' ? 'selected' : '' }}>
-            Ready to book at launch
-        </option>
+            <select
+                id="{{ $formId }}-purchase-timeline"
+                name="purchase_timeline"
+                required
+            >
+                <option value="" disabled {{ old('purchase_timeline') ? '' : 'selected' }}>
+                    Select your purchase timeline
+                </option>
 
-        <option value="Within 3 months" {{ old('purchase_timeline') === 'Within 3 months' ? 'selected' : '' }}>
-            Within 3 months
-        </option>
+                @foreach ([
+                    'Ready to book at launch',
+                    'Within 3 months',
+                    'Just exploring',
+                ] as $option)
+                    <option
+                        value="{{ $option }}"
+                        {{ old('purchase_timeline') === $option ? 'selected' : '' }}
+                    >
+                        {{ $option }}
+                    </option>
+                @endforeach
+            </select>
 
-        <option value="Just exploring" {{ old('purchase_timeline') === 'Just exploring' ? 'selected' : '' }}>
-            Just exploring
-        </option>
-    </select>
+            @error('purchase_timeline')
+                <span class="avanor-lead-error">{{ $message }}</span>
+            @enderror
 
-    @error('purchase_timeline')
-        <span class="avanor-lead-error">{{ $message }}</span>
-    @enderror
-</div>
-
+        </div>
 
         {{-- Submit --}}
 
@@ -362,18 +298,13 @@
             data-lead-popup-submit
             class="avanor-lead-submit"
         >
-
             {{ strtoupper($buttonText) }}
 
             <x-landing-icon name="arrow-right" />
-
         </button>
 
-
         <p class="avanor-lead-consent">
-
-We’ll only contact you about this launch. Your details are never
-shared.
+            We'll only contact you about The Grounds. Your details are never shared.
         </p>
 
     </form>

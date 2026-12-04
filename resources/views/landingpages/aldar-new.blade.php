@@ -261,8 +261,8 @@ $propertySchema['offers'] = [
 
     <div class="ghadeer-parks-highlights-items">
         <ul class="rv-hero__points">
-            <li>Priority list for launch day</li>
-            <li>Launch details sent to your WhatsApp</li>
+            <li>Price list and floor plans sent to your WhatsApp</li>
+            <li>Priority registration before launch day</li>
             <li>No obligation</li>
         </ul>
     </div>
@@ -316,9 +316,9 @@ $propertySchema['offers'] = [
 
                         @include('partials.lead-form-aldar-new', [
                         'formId' => 'landing-about-form',
-                        'heading' => 'Register for Launch Details',
+                        'heading' => 'Get The Grounds price list',
                         'source' => 'mobile_form',
-                        'buttonText' => 'Register My Interest',
+                        'buttonText' => 'Get the Price List',
                         'propertyId' => $property->id,
                         'developerId' => $property->developer_id,
                         ])
@@ -336,285 +336,820 @@ $propertySchema['offers'] = [
 
 
             <section class="landing-about-v2" id="overview">
-                <div class="landing-gallery-container">
+    <div class="landing-gallery-container">
 
-                    <div class="landing-about-v2-content">
-                        <span class="landing-about-v2-eyebrow">Overview</span>
+        <div class="landing-about-v2-content">
+            <span class="landing-about-v2-eyebrow">Key Facts</span>
 
-                        <h2 class="landing-about-v2-title">
-                            What we know so far
-                        </h2>
+            <h2 class="landing-about-v2-title">
+                The Grounds by Aldar – Key Facts
+            </h2>
+        </div>
 
-                        <p class="landing-about-v2-description">
-                            Launch, December 2026. Developer, Aldar with Dubai Holding. Location, near Dubai Silicon Oasis. Home types, townhouses and villas. Prices and payment plan, released at launch.
-                           Previously reported in the market as Greenwoods
-                        </p>
+        <div class="launch-info-grid">
+
+            <!-- Starting Price -->
+            <article class="launch-info-card">
+                <div class="launch-info-card-top">
+                    <span class="launch-info-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <path d="M20 13 11 22 2 13l11-11h7v11Z"
+                                stroke="currentColor" stroke-width="1.7"
+                                stroke-linejoin="round"/>
+                            <circle cx="16" cy="7" r="1.3"
+                                stroke="currentColor" stroke-width="1.7"/>
+                        </svg>
+                    </span>
+                </div>
+                <h3>Starting Price</h3>
+                <p class="launch-info-value">AED 2.65M</p>
+                <p>Explore homes starting from AED 2.65 million.</p>
+            </article>
+
+            <!-- Townhouses -->
+            <article class="launch-info-card">
+                <div class="launch-info-card-top">
+                    <span class="launch-info-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <path d="m3 11 9-7 9 7M5 10v10h14V10M9 20v-6h6v6"
+                                stroke="currentColor" stroke-width="1.7"
+                                stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </span>
+                </div>
+                <h3>Townhouses</h3>
+                <p class="launch-info-value">3 &amp; 4 Bedrooms</p>
+                <p>Spacious family homes designed for modern living.</p>
+            </article>
+
+            <!-- Villas -->
+            <article class="launch-info-card">
+                <div class="launch-info-card-top">
+                    <span class="launch-info-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <path d="m2 11 10-8 10 8M4 10v11h16V10M9 21v-7h6v7"
+                                stroke="currentColor" stroke-width="1.7"
+                                stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </span>
+                </div>
+                <h3>Villas</h3>
+                <p class="launch-info-value">Twin &amp; Standalone</p>
+                <p>Choose between twin and standalone villa options.</p>
+            </article>
+
+            <!-- Phase 1 -->
+            <article class="launch-info-card">
+                <div class="launch-info-card-top">
+                    <span class="launch-info-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <rect x="3" y="3" width="8" height="8" rx="1"
+                                stroke="currentColor" stroke-width="1.7"/>
+                            <rect x="13" y="3" width="8" height="8" rx="1"
+                                stroke="currentColor" stroke-width="1.7"/>
+                            <rect x="3" y="13" width="8" height="8" rx="1"
+                                stroke="currentColor" stroke-width="1.7"/>
+                            <rect x="13" y="13" width="8" height="8" rx="1"
+                                stroke="currentColor" stroke-width="1.7"/>
+                        </svg>
+                    </span>
+                </div>
+                <h3>Phase 1</h3>
+                <p class="launch-info-value">1,081 Homes</p>
+                <p>First phase featuring 1,081 residential homes.</p>
+            </article>
+
+            <!-- Location -->
+            <article class="launch-info-card">
+                <div class="launch-info-card-top">
+                    <span class="launch-info-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"
+                                stroke="currentColor" stroke-width="1.7"
+                                stroke-linejoin="round"/>
+                            <circle cx="12" cy="10" r="2.5"
+                                stroke="currentColor" stroke-width="1.7"/>
+                        </svg>
+                    </span>
+                </div>
+                <h3>Location</h3>
+                <p class="launch-info-value">Dubai Silicon Oasis</p>
+                <p>Located near one of Dubai's established residential communities.</p>
+            </article>
+
+            <!-- Launch -->
+            <article class="launch-info-card">
+                <div class="launch-info-card-top">
+                    <span class="launch-info-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <rect x="3.5" y="5.5" width="17" height="15"
+                                rx="1.5" stroke="currentColor" stroke-width="1.7"/>
+                            <path d="M7.5 3v5M16.5 3v5M4 10h16m-10 5 2 2 4-4"
+                                stroke="currentColor" stroke-width="1.7"
+                                stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </span>
+                </div>
+                <h3>Launch</h3>
+                <p class="launch-info-value">7–8 December</p>
+                <p>Phase 1 launch scheduled for 7–8 December 2026.</p>
+            </article>
+
+        </div>
+    </div>
+</section>
+
+
+
+
+
+<section class="landing-about-v2" id="about">
+    <div class="landing-gallery-container">
+
+        <div class="landing-about-v2-content">
+
+            <span class="landing-about-v2-eyebrow">
+                ABOUT THE GROUNDS
+            </span>
+
+            <h2 class="landing-about-v2-title">
+                Aldar's new community near Dubai Silicon Oasis
+            </h2>
+
+            <p class="landing-about-v2-description">
+                The Grounds is Aldar's newest community in Dubai, developed with
+                Dubai Holding near Dubai Silicon Oasis. Aldar calls it a vitality
+                community: a wellness-focused master plan for families who want
+                space, greenery and a healthier everyday routine.
+            </p>
+
+            <p class="landing-about-v2-description">
+                Phase 1 brings 1,081 homes, from 3 and 4-bedroom townhouses to
+                4-bedroom twin villas and a small collection of standalone villas.
+                It is Aldar's fourth community in Dubai, after Haven, Athlon and
+                The Wilds.
+            </p>
+
+            <p class="landing-about-v2-note">
+                Previously reported in the market as Greenwoods.
+            </p>
+
+        </div>
+
+    </div>
+</section>
+
+
+<section class="section-villas-showcase landing-about-v2" id="properties">
+    <div class="landing-gallery-container">
+
+        {{-- Section Header --}}
+        <div class="showcase-header">
+            <span class="landing-about-v2-eyebrow">PHASE 1 HOMES</span>
+
+            <h2 class="landing-about-v2-title">
+                Five ways to live at The Grounds
+            </h2>
+
+            <p class="showcase-description">
+                Choose from townhouses and villas. Register to get the floor plan and full
+                price list for each home.
+            </p>
+        </div>
+
+        {{-- Homes Grid --}}
+        <div class="villas-grid">
+
+            {{-- 3 Bedroom Townhouse --}}
+            <div class="villa-card">
+                <div class="villa-image-wrapper">
+                    <img src="{{ asset('assets/img/landing/aldar-new/3-bedroom-townhouse.webp') }}"
+                        alt="3 Bedroom Townhouse at The Grounds by Aldar"
+                        class="villa-image">
+                    <span class="villa-tag">634 HOMES</span>
+                </div>
+
+                <div class="villa-content">
+                    <h3 class="villa-name">3-Bedroom Townhouse</h3>
+
+                    <p class="villa-subtext">
+                        The most popular home in Phase 1, and the easiest way into The Grounds.
+                    </p>
+
+                    <div class="villa-specs-grid">
+                        <div class="spec-box">
+                            <span class="spec-label">BUILT-UP AREA</span>
+                            <span class="spec-value">2,121 SQ FT</span>
+                        </div>
+                        <div class="spec-box">
+                            <span class="spec-label">PLOT AREA</span>
+                            <span class="spec-value">1,615 SQ FT</span>
+                        </div>
                     </div>
 
-                    <div class="launch-info-grid">
+                    <div class="villa-price">
+                        <span class="spec-label">STARTING PRICE</span>
+                        <span class="spec-value">AED 2.65M</span>
+                    </div>
 
-                        <!-- Developer -->
-                        <article class="launch-info-card">
-                            <div class="launch-info-card-top">
-                                <span class="launch-info-icon" aria-hidden="true">
-                                    <svg viewBox="0 0 24 24" fill="none">
-                                        <path d="M3 21h18M5 21V7l7-4 7 4v14M9 10h2m2 0h2M9 14h2m2 0h2M10 21v-3h4v3"
-                                            stroke="currentColor" stroke-width="1.7"
-                                            stroke-linecap="round" stroke-linejoin="round" />
-                                    </svg>
-                                </span>
-                                <span class="launch-info-badge confirmed">
-                                    CONFIRMED
-                                </span>
-                            </div>
-
-                            <h3>Developer</h3>
-                            <p>Aldar Properties, with Dubai Holding.</p>
-                        </article>
-
-                        <!-- Location -->
-                        <article class="launch-info-card">
-                            <div class="launch-info-card-top">
-                                <span class="launch-info-icon" aria-hidden="true">
-                                    <svg viewBox="0 0 24 24" fill="none">
-                                        <path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"
-                                            stroke="currentColor" stroke-width="1.7"
-                                            stroke-linejoin="round" />
-                                        <circle cx="12" cy="10" r="2.5"
-                                            stroke="currentColor" stroke-width="1.7" />
-                                    </svg>
-                                </span>
-                                <span class="launch-info-badge confirmed">
-                                    CONFIRMED
-                                </span>
-                            </div>
-
-                            <h3>Location</h3>
-                            <p>Near Dubai Silicon Oasis, Dubai.</p>
-                        </article>
-
-                        <!-- Home types -->
-                        <article class="launch-info-card">
-                            <div class="launch-info-card-top">
-                                <span class="launch-info-icon" aria-hidden="true">
-                                    <svg viewBox="0 0 24 24" fill="none">
-                                        <path d="m3 11 9-7 9 7M5 10v10h14V10M9 20v-6h6v6"
-                                            stroke="currentColor" stroke-width="1.7"
-                                            stroke-linecap="round" stroke-linejoin="round" />
-                                    </svg>
-                                </span>
-                                <span class="launch-info-badge expected">
-                                    EXPECTED
-                                </span>
-                            </div>
-
-                            <h3>Home types</h3>
-                            <p>Villas and townhouses, with details to be confirmed.</p>
-                        </article>
-
-                        <!-- Launch timing -->
-                        <article class="launch-info-card">
-                            <div class="launch-info-card-top">
-                                <span class="launch-info-icon" aria-hidden="true">
-                                    <svg viewBox="0 0 24 24" fill="none">
-                                        <rect x="3.5" y="5.5" width="17" height="15"
-                                            rx="1.5" stroke="currentColor" stroke-width="1.7" />
-                                        <path d="M7.5 3v5M16.5 3v5M4 10h16m-10 5 2 2 4-4"
-                                            stroke="currentColor" stroke-width="1.7"
-                                            stroke-linecap="round" stroke-linejoin="round" />
-                                    </svg>
-                                </span>
-                                <span class="launch-info-badge expected">
-                                    CONFIRMED
-                                </span>
-                            </div>
-
-                            <h3>Launch timing</h3>
-                            <p>Confirmed December 2026.</p>
-                        </article>
-
-                        <!-- Prices and payment plan -->
-                        <article class="launch-info-card">
-                            <div class="launch-info-card-top">
-                                <span class="launch-info-icon" aria-hidden="true">
-                                    <svg viewBox="0 0 24 24" fill="none">
-                                        <path d="M20 13 11 22 2 13l11-11h7v11Z"
-                                            stroke="currentColor" stroke-width="1.7"
-                                            stroke-linejoin="round" />
-                                        <circle cx="16" cy="7" r="1.3"
-                                            stroke="currentColor" stroke-width="1.7" />
-                                    </svg>
-                                </span>
-                                <span class="launch-info-badge at-launch">
-                                    AT LAUNCH
-                                </span>
-                            </div>
-
-                            <h3>Prices &amp; payment plan</h3>
-                            <p>
-                                To be announced. Registered clients receive
-                                the details first.
-                            </p>
-                        </article>
-
-                        <!-- Floor plans -->
-                        <article class="launch-info-card bg-dark">
-                            <div class="ghadeer-detail-card ghadeer-detail-card-cta" data-lead-popup-open data-lead-source="request_full_details">
-
-
-
-                                <div class="ghadeer-detail-content">
-
-                                    <h3>Get Launch Prices First</h3>
-
-                                    <p>
-                                        Get the latest prices, floor plans, payment schedule and live availability of New launch.
-                                    </p>
-
-                                    <a href="#enquiry"
-                                        class="ghadeer-detail-button"
-                                        data-lead-popup-open data-lead-source="get_full_details">
-                                        Get Full Details
-                                    </a>
-
-                                </div>
-
-                            </div>
-                        </article>
-
+                    <div class="villa-actions">
+                        <button type="button" class="btn-villa-primary" data-lead-popup-open data-lead-source="aldar_3br_townhouse">
+                            <span>Get Floor Plan &amp; Price</span>
+                        </button>
                     </div>
                 </div>
-            </section>
+            </div>
+
+            {{-- 4 Bedroom Townhouse --}}
+            <div class="villa-card">
+                <div class="villa-image-wrapper">
+                    <img src="{{ asset('assets/img/landing/aldar-new/4-bedroom-townhouse.jpg') }}"
+                        alt="4 Bedroom Townhouse at The Grounds by Aldar"
+                        class="villa-image">
+                    <span class="villa-tag">312 HOMES</span>
+                </div>
+
+                <div class="villa-content">
+                    <h3 class="villa-name">4-Bedroom Townhouse</h3>
+
+                    <p class="villa-subtext">
+                        An extra bedroom and a bigger plot for a growing family.
+                    </p>
+
+                    <div class="villa-specs-grid">
+                        <div class="spec-box">
+                            <span class="spec-label">BUILT-UP AREA</span>
+                            <span class="spec-value">2,642 SQ FT</span>
+                        </div>
+                        <div class="spec-box">
+                            <span class="spec-label">PLOT AREA</span>
+                            <span class="spec-value">2,368 SQ FT</span>
+                        </div>
+                    </div>
+
+                    <div class="villa-price">
+                        <span class="spec-label">STARTING PRICE</span>
+                        <span class="spec-value">AED 3.40M</span>
+                    </div>
+
+                    <div class="villa-actions">
+                        <button type="button" class="btn-villa-primary" data-lead-popup-open data-lead-source="aldar_4br_townhouse">
+                            <span>Get Floor Plan &amp; Price</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            {{-- 4 Bedroom Twin Villa --}}
+            <div class="villa-card">
+                <div class="villa-image-wrapper">
+                    <img src="{{ asset('assets/img/landing/aldar-new/4-Bedroom-Twin-Villa.jpeg') }}"
+                        alt="4 Bedroom Twin Villa at The Grounds by Aldar"
+                        class="villa-image">
+                    <span class="villa-tag">96 HOMES</span>
+                </div>
+
+                <div class="villa-content">
+                    <h3 class="villa-name">4-Bedroom Twin Villa</h3>
+
+                    <p class="villa-subtext">
+                        Villa living with more space inside and out, sharing one wall with a
+                        neighbour.
+                    </p>
+
+                    <div class="villa-specs-grid">
+                        <div class="spec-box">
+                            <span class="spec-label">BUILT-UP AREA</span>
+                            <span class="spec-value">3,232 SQ FT</span>
+                        </div>
+                        <div class="spec-box">
+                            <span class="spec-label">PLOT AREA</span>
+                            <span class="spec-value">2,971 SQ FT</span>
+                        </div>
+                    </div>
+
+                    <div class="villa-price">
+                        <span class="spec-label">STARTING PRICE</span>
+                        <span class="spec-value">AED 4.50M</span>
+                    </div>
+
+                    <div class="villa-actions">
+                        <button type="button" class="btn-villa-primary" data-lead-popup-open data-lead-source="aldar_4br_twin_villa">
+                            <span>Get Floor Plan &amp; Price</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            {{-- 3 Bedroom Standalone Villa --}}
+            <div class="villa-card">
+                <div class="villa-image-wrapper">
+                    <img src="{{ asset('assets/img/landing/aldar-new/3-Bedroom-Standalone-Villa.avif') }}"
+                        alt="3 Bedroom Standalone Villa at The Grounds by Aldar"
+                        class="villa-image">
+                    <span class="villa-tag">18 HOMES</span>
+                </div>
+
+                <div class="villa-content">
+                    <h3 class="villa-name">3-Bedroom Standalone Villa</h3>
+
+                    <p class="villa-subtext">
+                        A fully detached villa on a generous plot. One of only 18 in Phase 1.
+                    </p>
+
+                    <div class="villa-specs-grid">
+                        <div class="spec-box">
+                            <span class="spec-label">BUILT-UP AREA</span>
+                            <span class="spec-value">3,039 SQ FT</span>
+                        </div>
+                        <div class="spec-box">
+                            <span class="spec-label">PLOT AREA</span>
+                            <span class="spec-value">3,466 SQ FT</span>
+                        </div>
+                    </div>
+
+                    <div class="villa-price">
+                        <span class="spec-label">STARTING PRICE</span>
+                        <span class="spec-value">AED 4.25M</span>
+                    </div>
+
+                    <div class="villa-actions">
+                        <button type="button" class="btn-villa-primary" data-lead-popup-open data-lead-source="aldar_3br_standalone_villa">
+                            <span>Get Floor Plan &amp; Price</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            {{-- 4 Bedroom Standalone Villa --}}
+            <div class="villa-card">
+                <div class="villa-image-wrapper">
+                    <img src="{{ asset('assets/img/landing/aldar-new/4-Bedroom-Standalone-Villa.jpg') }}"
+                        alt="4 Bedroom Standalone Villa at The Grounds by Aldar"
+                        class="villa-image">
+                    <span class="villa-tag">21 HOMES</span>
+                </div>
+
+                <div class="villa-content">
+                    <h3 class="villa-name">4-Bedroom Standalone Villa</h3>
+
+                    <p class="villa-subtext">
+                        The largest home in Phase 1, on the biggest plot. One of only 21.
+                    </p>
+
+                    <div class="villa-specs-grid">
+                        <div class="spec-box">
+                            <span class="spec-label">BUILT-UP AREA</span>
+                            <span class="spec-value">3,553 SQ FT</span>
+                        </div>
+                        <div class="spec-box">
+                            <span class="spec-label">PLOT AREA</span>
+                            <span class="spec-value">3,961 SQ FT</span>
+                        </div>
+                    </div>
+
+                    <div class="villa-price">
+                        <span class="spec-label">STARTING PRICE</span>
+                        <span class="spec-value">AED 5.00M</span>
+                    </div>
+
+                    <div class="villa-actions">
+                        <button type="button" class="btn-villa-primary" data-lead-popup-open data-lead-source="aldar_4br_standalone_villa">
+                            <span>Get Floor Plan &amp; Price</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        {{-- Standalone Villa Note --}}
+        <p class="showcase-description villas-availability-note">
+            There are only 39 standalone villas in Phase 1. Register early to see which plots are still available.
+        </p>
+
+    </div>
+</section>
 
 
+<section class="section-villas-showcase landing-about-v2" id="floor-plans">
+    <div class="landing-gallery-container">
+
+        {{-- Section Header --}}
+        <div class="showcase-header">
+            <span class="landing-about-v2-eyebrow">FLOOR PLANS</span>
+
+            <h2 class="landing-about-v2-title">
+                See every layout before launch day
+            </h2>
+
+            <p class="showcase-description">
+                Register to unlock the floor plans for all five home types, with room sizes
+                and plot layouts. We'll send them to your WhatsApp.
+            </p>
+        </div>
+
+        {{-- Locked Floor Plans Grid --}}
+        <div class="villas-grid">
+
+            {{-- 3-Bed Townhouse --}}
+            <div class="villa-card floor-plan-card">
+                <div class="villa-image-wrapper floor-plan-image">
+                    <img src="{{ asset('assets/img/landing/br-plans.webp') }}"
+                        alt="3 Bedroom Townhouse Floor Plan"
+                        class="villa-image floor-plan-blurred">
+
+                    <span class="villa-tag">3-BED TOWNHOUSE</span>
+
+                    <div class="floor-plan-lock">
+                        <x-landing-icon name="lock" />
+                        <span>Locked</span>
+                    </div>
+                </div>
+
+                <div class="villa-content">
+                    <h3 class="villa-name">3-Bed Townhouse</h3>
+
+                    <div class="villa-actions">
+                        <button type="button" class="btn-villa-primary"
+                            data-lead-popup-open data-lead-source="aldar_floorplan_3br_townhouse">
+                            <x-landing-icon name="lock" />
+                            <span>Unlock Floor Plan</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            {{-- 4-Bed Townhouse --}}
+            <div class="villa-card floor-plan-card">
+                <div class="villa-image-wrapper floor-plan-image">
+                    <img src="{{ asset('assets/img/landing/br-plans.webp') }}"
+                        alt="4 Bedroom Townhouse Floor Plan"
+                        class="villa-image floor-plan-blurred">
+
+                    <span class="villa-tag">4-BED TOWNHOUSE</span>
+
+                    <div class="floor-plan-lock">
+                        <x-landing-icon name="lock" />
+                        <span>Locked</span>
+                    </div>
+                </div>
+
+                <div class="villa-content">
+                    <h3 class="villa-name">4-Bed Townhouse</h3>
+
+                    <div class="villa-actions">
+                        <button type="button" class="btn-villa-primary"
+                            data-lead-popup-open data-lead-source="aldar_floorplan_4br_townhouse">
+                            <x-landing-icon name="lock" />
+                            <span>Unlock Floor Plan</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            {{-- 4-Bed Twin Villa --}}
+            <div class="villa-card floor-plan-card">
+                <div class="villa-image-wrapper floor-plan-image">
+                    <img src="{{ asset('assets/img/landing/br-plans.webp') }}"
+                        alt="4 Bedroom Twin Villa Floor Plan"
+                        class="villa-image floor-plan-blurred">
+
+                    <span class="villa-tag">4-BED TWIN VILLA</span>
+
+                    <div class="floor-plan-lock">
+                        <x-landing-icon name="lock" />
+                        <span>Locked</span>
+                    </div>
+                </div>
+
+                <div class="villa-content">
+                    <h3 class="villa-name">4-Bed Twin Villa</h3>
+
+                    <div class="villa-actions">
+                        <button type="button" class="btn-villa-primary"
+                            data-lead-popup-open data-lead-source="aldar_floorplan_4br_twin_villa">
+                            <x-landing-icon name="lock" />
+                            <span>Unlock Floor Plan</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            {{-- 3-Bed Standalone Villa --}}
+            <div class="villa-card floor-plan-card">
+                <div class="villa-image-wrapper floor-plan-image">
+                    <img src="{{ asset('assets/img/landing/br-plans.webp') }}"
+                        alt="3 Bedroom Standalone Villa Floor Plan"
+                        class="villa-image floor-plan-blurred">
+
+                    <span class="villa-tag">3-BED STANDALONE VILLA</span>
+
+                    <div class="floor-plan-lock">
+                        <x-landing-icon name="lock" />
+                        <span>Locked</span>
+                    </div>
+                </div>
+
+                <div class="villa-content">
+                    <h3 class="villa-name">3-Bed Standalone Villa</h3>
+
+                    <div class="villa-actions">
+                        <button type="button" class="btn-villa-primary"
+                            data-lead-popup-open data-lead-source="aldar_floorplan_3br_standalone_villa">
+                            <x-landing-icon name="lock" />
+                            <span>Unlock Floor Plan</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            {{-- 4-Bed Standalone Villa --}}
+            <div class="villa-card floor-plan-card">
+                <div class="villa-image-wrapper floor-plan-image">
+                    <img src="{{ asset('assets/img/landing/br-plans.webp') }}"
+                        alt="4 Bedroom Standalone Villa Floor Plan"
+                        class="villa-image floor-plan-blurred">
+
+                    <span class="villa-tag">4-BED STANDALONE VILLA</span>
+
+                    <div class="floor-plan-lock">
+                        <x-landing-icon name="lock" />
+                        <span>Locked</span>
+                    </div>
+                </div>
+
+                <div class="villa-content">
+                    <h3 class="villa-name">4-Bed Standalone Villa</h3>
+
+                    <div class="villa-actions">
+                        <button type="button" class="btn-villa-primary"
+                            data-lead-popup-open data-lead-source="aldar_floorplan_4br_standalone_villa">
+                            <x-landing-icon name="lock" />
+                            <span>Unlock Floor Plan</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
 
 
+<section class="landing-payment-plan landing-about-v2" id="payment-plan">
 
+    <div class="landing-gallery-container">
 
+        <div class="landing-payment-heading">
 
+            <span class="landing-dark-eyebrow">
+                PAYMENT PLAN
+            </span>
 
+            <h2 class="landing-about-v2-title text-white">
+                Payment plan released at launch
+            </h2>
 
+            <p class="landing-about-v2-description mb-lg text-white">
+                Aldar will confirm the payment plan at launch. Registered clients receive it
+                first, together with the full price list.
+            </p>
+
+        </div>
+
+        <div class="bg-white payment-plan-padding">
+
+            <div class="strip-metrics">
+                <div class="strip-col">
+                    <div class="strip-number">
+                        7–8
+                    </div>
+                    <div class="strip-label">
+                        December Launch
+                    </div>
+                </div>
+
+                <div class="strip-col">
+                    <div class="strip-number">
+                        5
+                    </div>
+                    <div class="strip-label">
+                        Home Types
+                    </div>
+                </div>
+
+                <div class="strip-col">
+                    <div class="strip-number">
+                        AED 2.65M
+                    </div>
+                    <div class="strip-label">
+                        Starting Price
+                    </div>
+                </div>
+            </div>
+
+            {{-- Divider Line --}}
+            <div class="strip-divider">
+                <span></span>
+                <span></span>
+            </div>
+
+            <p class="landing-about-v2-description mb-lg">
+                Register to receive the latest
+                <strong>payment plan, launch prices and full property details</strong>
+                as soon as they are released by Aldar.
+            </p>
+
+            {{-- CTA Content --}}
+            <div class="landing-payment-actions">
+
+                <button
+                    type="button"
+                    class="landing-payment-btn landing-payment-btn-outline"
+                    data-lead-popup-open
+                    data-request-type="payment-plan"
+                    data-lead-source="aldar_payment_plan">
+
+                    GET THE PAYMENT PLAN FIRST
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="landing-about-v2 landing-how-it-works" id="how-it-works">
+    <div class="landing-gallery-container">
+
+        {{-- Section Header --}}
+        <div class="showcase-header">
+            <span class="landing-about-v2-eyebrow">
+                HOW IT WORKS
+            </span>
+
+            <h2 class="landing-about-v2-title">
+                How to secure your home at launch
+            </h2>
+        </div>
+
+        {{-- Steps --}}
+        <div class="how-it-works-grid">
+
+            {{-- Step 1 --}}
+            <article class="how-step-card">
+                <div class="how-step-number">01</div>
+
+                <div class="how-step-icon">
+                    <x-landing-icon name="users" />
+                </div>
+
+                <h3>Register</h3>
+
+                <p>
+                    Fill in the form or message us on WhatsApp.
+                </p>
+            </article>
+
+            {{-- Step 2 --}}
+            <article class="how-step-card">
+                <div class="how-step-number">02</div>
+
+                <div class="how-step-icon">
+                    <x-landing-icon name="file-text" />
+                </div>
+
+                <h3>Get the Details</h3>
+
+                <p>
+                    We send you the price list, floor plans and payment plan as
+                    soon as they're released.
+                </p>
+            </article>
+
+            {{-- Step 3 --}}
+            <article class="how-step-card">
+                <div class="how-step-number">03</div>
+
+                <div class="how-step-icon">
+                    <x-landing-icon name="construction" />
+                </div>
+
+                <h3>Choose Your Home</h3>
+
+                <p>
+                    Your advisor helps you pick the home type and plot
+                    that fit your budget.
+                </p>
+            </article>
+
+            {{-- Step 4 --}}
+            <article class="how-step-card">
+                <div class="how-step-number">04</div>
+
+                <div class="how-step-icon">
+                    <x-landing-icon name="calendar" />
+                </div>
+
+                <h3>Launch Day, 7–8 December</h3>
+
+                <p>
+                    Submit your EOI and secure your home at launch.
+                </p>
+            </article>
+
+        </div>
+
+    </div>
+</section>
 
             <section class="section-location landing-about-v2" id="location">
 
-                <div class="landing-gallery-container">
+    <div class="landing-gallery-container">
 
-                    <div class="location-header">
+        <div class="location-header">
 
-                        <span class="landing-about-v2-eyebrow">
-                            PRIME LOCATION
-                        </span>
+            <span class="landing-about-v2-eyebrow">
+                LOCATION
+            </span>
 
-                        <h2 class="landing-about-v2-title">
-                            Near Dubai Silicon Oasis
-                        </h2>
+            <h2 class="landing-about-v2-title">
+                Near Dubai Silicon Oasis
+            </h2>
 
-                        <p class="location-description">
-                            Dubai Silicon Oasis is an established community with
-                            schools, retail, parks and quick road links. It sits along
-                            <strong>Sheikh Mohammed bin Zayed Road (E311)</strong>
-                            and <strong>Al Ain Road (E66)</strong>, with Downtown
-                            Dubai and Dubai International Airport roughly
-                            <strong>20–25 minutes’ drive away</strong>.
-                            Aldar will confirm the exact site at launch.
-                            Registered clients will receive the location map first.
-                        </p>
+            <p class="location-description">
+                The Grounds sits near Dubai Silicon Oasis in east Dubai.
+                Aldar will confirm the exact site plan at launch, and
+                registered clients receive the location map first.
+            </p>
 
-                    </div>
+        </div>
 
-                    <div class="location-grid">
+        <div class="location-grid">
 
-                        <div class="map-wrapper">
+            <div class="map-wrapper">
 
-                            <iframe
-                                class="map-iframe"
-                                src="https://www.google.com/maps?q=Dubai+Silicon+Oasis,+Dubai,+UAE&output=embed"
-                                width="100%"
-                                height="100%"
-                                style="border:0;"
-                                allowfullscreen=""
-                                loading="lazy"
-                                referrerpolicy="no-referrer-when-downgrade"
-                                title="Dubai Silicon Oasis location map">
-                            </iframe>
+                <iframe
+                    class="map-iframe"
+                    src="https://www.google.com/maps?q=Dubai+Silicon+Oasis,+Dubai,+UAE&output=embed"
+                    width="100%"
+                    height="100%"
+                    style="border:0;"
+                    allowfullscreen=""
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"
+                    title="General area near Dubai Silicon Oasis">
+                </iframe>
 
-                            <div class="map-overlay-badge">
-                                <span class="badge-dot"></span>
-                                <span>Near Dubai Silicon Oasis, Dubai</span>
-                            </div>
+                <div class="map-overlay-badge">
+                    <span class="badge-dot"></span>
+                    <span>Near Dubai Silicon Oasis, Dubai</span>
+                </div>
 
-                        </div>
+            </div>
 
-                        <div class="location-highlights">
+            <div class="location-highlights">
 
-                            <h3 class="highlights-title">
-                                Key Connectivity
-                            </h3>
+                <h3 class="highlights-title">
+                    Location Overview
+                </h3>
 
-                            <ul class="highlights-list">
+                <p class="highlight-info">
+                    The Grounds is located near Dubai Silicon Oasis in
+                    east Dubai. The exact community location and site
+                    plan will be confirmed by Aldar at launch.
+                </p>
 
-                                <li>
-                                    <div class="time-badge">20–25 MIN</div>
-                                    <div class="highlight-info">
-                                        <strong>Downtown Dubai</strong>
-                                        <span>Access to central Dubai, shopping and entertainment.</span>
-                                    </div>
-                                </li>
+                <div class="location-action">
 
-                                <li>
-                                    <div class="time-badge">20–25 MIN</div>
-                                    <div class="highlight-info">
-                                        <strong>Dubai International Airport</strong>
-                                        <span>Convenient access to DXB for international travel.</span>
-                                    </div>
-                                </li>
+                    <button
+                        type="button"
+                        class="btn-get-directions"
+                        onclick="window.open('https://www.google.com/maps/search/?api=1&query=Dubai+Silicon+Oasis%2C+Dubai%2C+UAE', '_blank', 'noopener,noreferrer')">
 
-                                <li>
-                                    <div class="time-badge">E311</div>
-                                    <div class="highlight-info">
-                                        <strong>Sheikh Mohammed bin Zayed Road</strong>
-                                        <span>Major road connection across Dubai and the UAE.</span>
-                                    </div>
-                                </li>
+                        <x-landing-icon name="location" />
 
-                                <li>
-                                    <div class="time-badge">E66</div>
-                                    <div class="highlight-info">
-                                        <strong>Al Ain Road</strong>
-                                        <span>Road connectivity towards inland Dubai and Al Ain.</span>
-                                    </div>
-                                </li>
+                        <span>Explore Dubai Silicon Oasis</span>
 
-                            </ul>
-
-                            <div class="location-action">
-
-                                <button
-                                    type="button"
-                                    class="btn-get-directions"
-                                    onclick="window.open('https://www.google.com/maps/search/?api=1&query=Dubai+Silicon+Oasis%2C+Dubai%2C+UAE', '_blank', 'noopener,noreferrer')">
-
-                                    <x-landing-icon name="location" />
-
-                                    <span>Explore Dubai Silicon Oasis</span>
-
-                                </button>
-
-                            </div>
-
-                            <p class="location-disclaimer">
-                                The exact community location will be confirmed by
-                                Aldar at launch. Map shown for the general area only.
-                                Registered clients will receive the location map first.
-                            </p>
-
-                        </div>
-
-                    </div>
+                    </button>
 
                 </div>
 
-            </section>
+                <p class="location-disclaimer">
+                    General area shown. Exact site plan released at launch.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
 
 
 
@@ -744,126 +1279,325 @@ $propertySchema['offers'] = [
 
 
             <section class="section-faq landing-about-v2" id="faq">
-                <div class="landing-gallery-container">
 
-                    <div class="faq-header">
-                        <span class="landing-about-v2-eyebrow">
-                            FREQUENTLY ASKED QUESTIONS
-                        </span>
+    <div class="landing-gallery-container">
 
-                        <h2 class="landing-about-v2-title">
-                            Aldar’s New Dubai Community FAQs
-                        </h2>
-                    </div>
+        <div class="faq-header">
+            <span class="landing-about-v2-eyebrow">
+                FREQUENTLY ASKED QUESTIONS
+            </span>
 
-                    <div class="faq-list">
+            <h2 class="landing-about-v2-title">
+                The Grounds by Aldar: your questions answered
+            </h2>
+        </div>
 
-                        <details class="faq-item" open>
-                            <summary class="faq-question">
-                                <span>When will it launch?</span>
-                                <span class="faq-icon"></span>
-                            </summary>
+        <div class="faq-list">
 
-                            <div class="faq-answer">
-                                <p>
-                                    Aldar has said it plans to launch the community
-                                    in December 2026. We’ll message registered
-                                    clients as soon as a launch date is confirmed.
-                                </p>
-                            </div>
-                        </details>
+            <details class="faq-item" open>
+                <summary class="faq-question">
+                    <span>What is The Grounds?</span>
+                    <span class="faq-icon"></span>
+                </summary>
 
-                        <details class="faq-item">
-                            <summary class="faq-question">
-                                <span>What will prices be?</span>
-                                <span class="faq-icon"></span>
-                            </summary>
-
-                            <div class="faq-answer">
-                                <p>
-                                    Prices haven’t been announced yet. Register your
-                                    interest and we’ll send you the price list and
-                                    payment plan as soon as they’re released.
-                                </p>
-                            </div>
-                        </details>
-
-                        <details class="faq-item">
-                            <summary class="faq-question">
-                                <span>Is it called Greenwood?</span>
-                                <span class="faq-icon"></span>
-                            </summary>
-
-                            <div class="faq-answer">
-                                <p>
-                                    Aldar has confirmed the name: <strong>The Grounds</strong>. It was previously reported in the market as Greenwoods.
-                                </p>
-                            </div>
-                        </details>
-
-                        <details class="faq-item">
-                            <summary class="faq-question">
-                                <span>What types of homes will there be?</span>
-                                <span class="faq-icon"></span>
-                            </summary>
-
-                            <div class="faq-answer">
-                                <p>
-                                    The planned community will offer
-                                    <strong>villas and townhouses</strong>.
-                                    Bedroom options and further property details
-                                    will be confirmed at launch.
-                                </p>
-                            </div>
-                        </details>
-
-                        <details class="faq-item">
-                            <summary class="faq-question">
-                                <span>Where exactly is it?</span>
-                                <span class="faq-icon"></span>
-                            </summary>
-
-                            <div class="faq-answer">
-                                <p>
-                                    The upcoming community is expected to be near
-                                    <strong>Dubai Silicon Oasis, Dubai</strong>.
-                                    Aldar will confirm the exact development site
-                                    at launch. Registered clients will receive the
-                                    location map first.
-                                </p>
-                            </div>
-                        </details>
-
-                        <details class="faq-item">
-                            <summary class="faq-question">
-                                <span>Is registering a commitment?</span>
-                                <span class="faq-icon"></span>
-                            </summary>
-
-                            <div class="faq-answer">
-                                <p>
-                                    No. Registering your interest simply puts you
-                                    on the priority list to receive launch details,
-                                    prices, floor plans and the payment plan first.
-                                    There is no obligation to purchase.
-                                </p>
-                            </div>
-                        </details>
-
-                    </div>
-
+                <div class="faq-answer">
+                    <p>
+                        The Grounds is Aldar's new townhouse and villa community
+                        near Dubai Silicon Oasis, developed with Dubai Holding.
+                        Phase 1 has 1,081 homes.
+                    </p>
                 </div>
-            </section>
+            </details>
 
+            <details class="faq-item">
+                <summary class="faq-question">
+                    <span>Is it the same project as Greenwoods?</span>
+                    <span class="faq-icon"></span>
+                </summary>
 
+                <div class="faq-answer">
+                    <p>
+                        Yes. Market reports called it Greenwoods before Aldar
+                        confirmed the official name, The Grounds.
+                    </p>
+                </div>
+            </details>
 
+            <details class="faq-item">
+                <summary class="faq-question">
+                    <span>When is the launch?</span>
+                    <span class="faq-icon"></span>
+                </summary>
 
+                <div class="faq-answer">
+                    <p>
+                        Phase 1 launches on 7–8 December 2026.
+                    </p>
+                </div>
+            </details>
 
+            <details class="faq-item">
+                <summary class="faq-question">
+                    <span>What are the prices?</span>
+                    <span class="faq-icon"></span>
+                </summary>
 
+                <div class="faq-answer">
+                    <p>
+                        3-bed townhouses start from AED 2.65M, 4-bed townhouses
+                        from AED 3.40M, 3-bed standalone villas from AED 4.25M,
+                        4-bed twin villas from AED 4.50M and 4-bed standalone
+                        villas from AED 5.00M.
+                    </p>
+                </div>
+            </details>
 
+            <details class="faq-item">
+                <summary class="faq-question">
+                    <span>How big are the homes?</span>
+                    <span class="faq-icon"></span>
+                </summary>
 
+                <div class="faq-answer">
+                    <p>
+                        From 2,121 sq ft for a 3-bed townhouse to 3,553 sq ft
+                        for a 4-bed standalone villa, on plots from 1,615 to
+                        3,961 sq ft.
+                    </p>
+                </div>
+            </details>
 
+            <details class="faq-item">
+                <summary class="faq-question">
+                    <span>How many homes are in Phase 1?</span>
+                    <span class="faq-icon"></span>
+                </summary>
 
+                <div class="faq-answer">
+                    <p>
+                        1,081 homes: 634 3-bed townhouses, 312 4-bed townhouses,
+                        96 4-bed twin villas and 39 standalone villas.
+                    </p>
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary class="faq-question">
+                    <span>What is the payment plan?</span>
+                    <span class="faq-icon"></span>
+                </summary>
+
+                <div class="faq-answer">
+                    <p>
+                        Aldar will confirm the payment plan at launch.
+                        Register and we'll send it to you as soon as it's released.
+                    </p>
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary class="faq-question">
+                    <span>How do I reserve a home?</span>
+                    <span class="faq-icon"></span>
+                </summary>
+
+                <div class="faq-answer">
+                    <p>
+                        Register with us and your advisor will send you the EOI
+                        amount and steps as soon as Aldar confirms them, ahead
+                        of the 7–8 December launch.
+                    </p>
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary class="faq-question">
+                    <span>When is handover?</span>
+                    <span class="faq-icon"></span>
+                </summary>
+
+                <div class="faq-answer">
+                    <p>
+                        Aldar will confirm the handover date at launch.
+                        We'll include it with the price list we send you.
+                    </p>
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary class="faq-question">
+                    <span>Who is the developer?</span>
+                    <span class="faq-icon"></span>
+                </summary>
+
+                <div class="faq-answer">
+                    <p>
+                        Aldar Properties, together with Dubai Holding.
+                        The Grounds is Aldar's fourth community in Dubai.
+                    </p>
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary class="faq-question">
+                    <span>Is registering a commitment?</span>
+                    <span class="faq-icon"></span>
+                </summary>
+
+                <div class="faq-answer">
+                    <p>
+                        No. Registering simply gets you the price list,
+                        floor plans and payment plan first. There's no
+                        obligation to buy.
+                    </p>
+                </div>
+            </details>
+
+        </div>
+
+    </div>
+
+</section>
+@verbatim
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+        {
+            "@type": "Question",
+            "name": "What is The Grounds?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "The Grounds is Aldar's new townhouse and villa community near Dubai Silicon Oasis, developed with Dubai Holding. Phase 1 has 1,081 homes."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Is it the same project as Greenwoods?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Market reports called it Greenwoods before Aldar confirmed the official name, The Grounds."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "When is the launch?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Phase 1 launches on 7–8 December 2026."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "What are the prices?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "3-bed townhouses start from AED 2.65M, 4-bed townhouses from AED 3.40M, 3-bed standalone villas from AED 4.25M, 4-bed twin villas from AED 4.50M and 4-bed standalone villas from AED 5.00M."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "How big are the homes?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "From 2,121 sq ft for a 3-bed townhouse to 3,553 sq ft for a 4-bed standalone villa, on plots from 1,615 to 3,961 sq ft."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "How many homes are in Phase 1?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "1,081 homes: 634 3-bed townhouses, 312 4-bed townhouses, 96 4-bed twin villas and 39 standalone villas."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "What is the payment plan?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Aldar will confirm the payment plan at launch. Register and we'll send it to you as soon as it's released."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "How do I reserve a home?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Register with us and your advisor will send you the EOI amount and steps as soon as Aldar confirms them, ahead of the 7–8 December launch."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "When is handover?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Aldar will confirm the handover date at launch. We'll include it with the price list we send you."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Who is the developer?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Aldar Properties, together with Dubai Holding. The Grounds is Aldar's fourth community in Dubai."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Is registering a commitment?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. Registering simply gets you the price list, floor plans and payment plan first. There's no obligation to buy."
+            }
+        }
+    ]
+}
+</script>
+@endverbatim
+
+<section class="landing-final-cta landing-about-v2" id="register">
+
+    <div class="landing-gallery-container">
+
+        <div class="final-cta-content">
+
+            <span class="landing-about-v2-eyebrow">
+                REGISTER YOUR INTEREST
+            </span>
+
+            <h2 class="landing-about-v2-title">
+                Get The Grounds price list before launch
+            </h2>
+
+            <p class="landing-about-v2-description">
+                Prices, floor plans and the payment plan for all five
+                home types, sent to your WhatsApp.
+            </p>
+
+            <div class="final-cta-actions">
+
+                <button
+                    type="button"
+                    class="btn-villa-primary"
+                    data-lead-popup-open
+                    data-request-type="price-list"
+                    data-lead-source="aldar_final_cta">
+
+                    <span>Send Me the Price List</span>
+
+                    <x-landing-icon name="arrow-right" />
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
 
             <section class="section-developer landing-about-v2" id="developer">
                 <div class="landing-gallery-container">
@@ -979,9 +1713,9 @@ $propertySchema['offers'] = [
 
                 @include('partials.lead-form-aldar-new', [
                 'formId' => 'landing-about-form',
-                'heading' => 'Register for Launch Details',
+                'heading' => 'Get The Grounds price list',
                 'source' => 'aldar_dubai_floating_side_form',
-                'buttonText' => 'Register My Interest',
+                'buttonText' => 'Get the Price List',
                 'propertyId' => $property->id,
                 'developerId' => $property->developer_id,
                 ])
@@ -1019,9 +1753,9 @@ $propertySchema['offers'] = [
 
             @include('partials.lead-form-aldar-new', [
             'formId' => 'landing-popup-form',
-            'heading' => 'Be first when Aldar launches in Dubai',
+            'heading' => 'Get The Grounds price list',
 
-            'buttonText' => 'Register My Interest',
+            'buttonText' => 'Send Me the Price List',
 
             'propertyId' => $property->id,
             'developerId' => $property->developer_id,
@@ -1064,7 +1798,7 @@ $propertySchema['offers'] = [
                 <div class="landing-side-form-inner form-width-80">
                     @include('partials.lead-form-aldar-new', [
                     'formId' => 'landing-image-form',
-                    'heading' => 'Register for Launch Details',
+                    'heading' => 'Get The Grounds price list',
                     'source' => 'footer_form',
 
                     'propertyId' => $property->id,
@@ -1127,7 +1861,7 @@ $propertySchema['offers'] = [
 
 
     <a
-        href="https://wa.me/971555342535?text=Hi%2C%20I%E2%80%99m%20interested%20to%20know%20more%20about%20Aldar%20New%20Project%20At%20Dubai%20Silicon%20Oasis.%20Please%20share%20all%20relevant%20details.%20Thank%20you."
+        href="https://wa.me/971555342535?text=Hi%2C%20I%27d%20like%20The%20Grounds%20by%20Aldar%20price%20list%20and%20floor%20plans."
         class="landing-whatsapp-float whatsapp-track"
         target="_blank"
         rel="noopener noreferrer"
