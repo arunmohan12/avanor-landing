@@ -526,11 +526,7 @@ return $thankYouResponse();
             'max:255',
         ],
 
-        'phone' => [
-            'required',
-            'string',
-            'regex:/^(?:(?:\+971|00971|0))?5\d{8}$/',
-        ],
+        'phone' => ['required', 'string', 'max:14'],
 
         'email' => [
             'required',
@@ -642,7 +638,7 @@ return $thankYouResponse();
 
         'name.required' => 'Please enter your name.',
 
-        'phone.required' => 'Please enter a valid UAE mobile number, for example 50 123 4567.',
+        'phone.required' => 'Please enter a valid UAE mobile number.',
         'phone.regex' => 'Please enter a valid UAE mobile number, for example 50 123 4567.',
 
         'email.required' => 'Please enter a valid email address.',
@@ -670,21 +666,6 @@ return $thankYouResponse();
 
     $phone = $validated['phone'];
 
-    if (str_starts_with($phone, '00971')) {
-
-        $phone = '+' . substr($phone, 2);
-
-    } elseif (str_starts_with($phone, '0')) {
-
-        $phone = '+971' . substr($phone, 1);
-
-    } elseif (!str_starts_with($phone, '+971')) {
-
-        $phone = '+971' . $phone;
-
-    }
-
-    $validated['phone'] = $phone;
 
     /*
     |--------------------------------------------------------------------------

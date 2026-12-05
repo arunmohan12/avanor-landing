@@ -105,7 +105,7 @@
                 id="{{ $formId }}-phone"
                 name="phone"
                 value="{{ old('phone') }}"
-                placeholder="50 123 4567"
+                placeholder="Phone number"
                 autocomplete="tel"
                 required
             >
