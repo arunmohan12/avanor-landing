@@ -30,19 +30,18 @@ class LandingPageController extends Controller
                 $property = $landingPage->property;
 
                 return [
-                    'name' => $property?->title ?? '',
-                    'developer' => $property?->developer?->name ?? '',
-                    'location' => $property?->community?->name
-                        ?? $property?->emirate?->name
-                        ?? '',
-                    'type' => $property?->propertyType?->name ?? '',
-                    'url' => $landingPage->landing_url,
+    'name' => $property?->title ?? '',
+    'developer' => $property?->developer?->name ?? '',
+    'location' => $property?->community?->name
+        ?? $property?->emirate?->name
+        ?? '',
+    'type' => $property?->propertyType?->name ?? '',
+    'url' => $landingPage->landing_url,
 
-                    'image' => \App\Support\MediaUrl::fromMedia(
-    $property?->getFirstMedia('thumbnail'),
-    'thumbnail_avif'
-),
-                ];
+    'image' => \App\Support\MediaUrl::fromMedia(
+        $property?->getFirstMedia('cover')
+    ),
+];
             });
 
         return view('property-directory.index', compact('properties'));
