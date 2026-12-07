@@ -68,7 +68,17 @@ Route::get('/terms-and-condition', function () {
 // Route::get('/palm-springs', [LandingPageController::class, 'showPalmSprings']);
 // Route::get('/hayat', [LandingPageController::class, 'showHayat']);
 // Route::get('/ora', [LandingPageController::class, 'showOra']);
+
+// Route::get('/property-directory', [
+//     LandingPageController::class,
+//     'showPropertyDirectory'
+// ])->name('property-directory');
+
 //live
+Route::domain('sales-centre.net')->group(function () {
+    Route::get('/', [LandingPageController::class, 'showPropertyDirectory'])
+        ->name('property-directory');
+});
 Route::domain('the-heights.sales-centre.net')->group(function () {
     Route::get('/', [LandingPageController::class, 'showTheheights']);
 });

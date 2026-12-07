@@ -7,8 +7,8 @@ export default defineConfig({
     plugins: [
         laravel({
             input: [
-                'resources/css/landing/ora.css',
-            'resources/js/landing/ora.js',
+                'resources/css/property-directory.css',
+                'resources/js/property-directory.js'
             ],
             refresh: true,
          

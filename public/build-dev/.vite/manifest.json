@@ -1,17 +1,17 @@
 {
-  "resources/css/landing/ora.css": {
-    "file": "assets/ora-CHKOXT7w.css",
-    "name": "ora",
+  "resources/css/property-directory.css": {
+    "file": "assets/property-directory-DMEPtJA5.css",
+    "name": "property-directory",
     "names": [
-      "ora.css"
+      "property-directory.css"
     ],
-    "src": "resources/css/landing/ora.css",
+    "src": "resources/css/property-directory.css",
     "isEntry": true
   },
-  "resources/js/landing/ora.js": {
-    "file": "assets/ora-BrjgIn1B.js",
-    "name": "ora",
-    "src": "resources/js/landing/ora.js",
+  "resources/js/property-directory.js": {
+    "file": "assets/property-directory-DQ8qwjaK.js",
+    "name": "property-directory",
+    "src": "resources/js/property-directory.js",
     "isEntry": true
   }
 }

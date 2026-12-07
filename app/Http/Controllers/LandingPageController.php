@@ -3,10 +3,53 @@
 namespace App\Http\Controllers;
 
 use App\Models\Property;
+use App\Models\LandingPage;
 use App\Support\MediaUrl;
 
 class LandingPageController extends Controller
 {
+
+
+
+
+    public function showPropertyDirectory()
+    {
+        $properties = LandingPage::query()
+            ->with([
+                'property.developer',
+                'property.project',
+                'property.emirate',
+                'property.community',
+                'property.propertyType',
+            ])
+            ->where('is_active', true)
+            ->orderBy('display_order')
+            ->get()
+            ->map(function ($landingPage) {
+
+                $property = $landingPage->property;
+
+                return [
+                    'name' => $property?->title ?? '',
+                    'developer' => $property?->developer?->name ?? '',
+                    'location' => $property?->community?->name
+                        ?? $property?->emirate?->name
+                        ?? '',
+                    'type' => $property?->propertyType?->name ?? '',
+                    'url' => $landingPage->landing_url,
+
+                    'image' => $property?->getFirstMediaUrl(
+                        'thumbnail',
+                        'thumbnail_avif'
+                    ) ?: null,
+                ];
+            });
+
+        return view('property-directory.index', compact('properties'));
+    }
+
+
+
 
     public function showTheheights()
     {
@@ -228,13 +271,13 @@ class LandingPageController extends Controller
         | View
         |--------------------------------------------------------------------------
         */
-$ag = request()->query('ag');
+        $ag = request()->query('ag');
 
-$heroEyebrow = match ($ag) {
-    'name' => 'Palm Central Private Residences – New Release',
-    'frondd' => 'Palm Central Frond D – Upcoming Release',
-    default => 'Palm Central Private Residences by Nakheel',
-};
+        $heroEyebrow = match ($ag) {
+            'name' => 'Palm Central Private Residences – New Release',
+            'frondd' => 'Palm Central Frond D – Upcoming Release',
+            default => 'Palm Central Private Residences by Nakheel',
+        };
 
         return view('landingpages.palm-jebel-ali', compact(
             'property',
@@ -1146,18 +1189,18 @@ AED 4.25M, near Dubai Silicon Oasis. By Aldar with Dubai Holding.',
             ],
 
             'dg' => [
-    'hero' => [
-        'eyebrow' => 'PHASE 1 · LAUNCHING 7–8 DECEMBER',
-        'headline' => 'The Grounds by Aldar – Register for Launch Prices',
-        'description' => '3 & 4-bed townhouses from AED 2.65M, twin and standalone villas from
+                'hero' => [
+                    'eyebrow' => 'PHASE 1 · LAUNCHING 7–8 DECEMBER',
+                    'headline' => 'The Grounds by Aldar – Register for Launch Prices',
+                    'description' => '3 & 4-bed townhouses from AED 2.65M, twin and standalone villas from
 AED 4.25M, near Dubai Silicon Oasis. By Aldar with Dubai Holding.',
-    ],
-    'overview' => [
-        'eyebrow' => 'PHASE 1 · LAUNCHING 7–8 DECEMBER',
-        'title' => 'Register for The Grounds by Aldar',
-        'description' => 'Be among the first to receive launch prices, floor plans and payment plan details for Aldar and Dubai Holding’s upcoming townhouse and villa community near Dubai Silicon Oasis.',
-    ],
-],
+                ],
+                'overview' => [
+                    'eyebrow' => 'PHASE 1 · LAUNCHING 7–8 DECEMBER',
+                    'title' => 'Register for The Grounds by Aldar',
+                    'description' => 'Be among the first to receive launch prices, floor plans and payment plan details for Aldar and Dubai Holding’s upcoming townhouse and villa community near Dubai Silicon Oasis.',
+                ],
+            ],
         ];
 
         if (isset($adGroupContent[$adGroup])) {
@@ -1456,30 +1499,30 @@ AED 4.25M, near Dubai Silicon Oasis. By Aldar with Dubai Holding.',
 
         $adGroup = request()->query('ag');
 
-// Default content — no ad group parameter
-$heroContent = [
-    'eyebrow' => 'NOW SELLING · DUBAI SOUTH',
-    'headline' => 'HAYAT 8 by Dubai South',
-    'description' => '4, 5 and 6-bedroom standalone villas from AED 6.5M. 5% down payment, 30% post-handover, 2% DLD fee waiver.',
-];
+        // Default content — no ad group parameter
+        $heroContent = [
+            'eyebrow' => 'NOW SELLING · DUBAI SOUTH',
+            'headline' => 'HAYAT 8 by Dubai South',
+            'description' => '4, 5 and 6-bedroom standalone villas from AED 6.5M. 5% down payment, 30% post-handover, 2% DLD fee waiver.',
+        ];
 
-$adGroupContent = [
-    'villas' => [
-        'eyebrow' => 'NEW VILLA LAUNCH IN DUBAI SOUTH',
-        'headline' => 'New Standalone Villas in Dubai South from AED 6.5M',
-        'description' => 'HAYAT 8 by Dubai South Properties: 4–6 bedroom villas next to the Golf District. 5% down, 2% DLD fee waiver, completion Q3 2029.',
-    ],
+        $adGroupContent = [
+            'villas' => [
+                'eyebrow' => 'NEW VILLA LAUNCH IN DUBAI SOUTH',
+                'headline' => 'New Standalone Villas in Dubai South from AED 6.5M',
+                'description' => 'HAYAT 8 by Dubai South Properties: 4–6 bedroom villas next to the Golf District. 5% down, 2% DLD fee waiver, completion Q3 2029.',
+            ],
 
-        'hayat' => [
-        'eyebrow' => 'NOW SELLING · ALL VILLA TYPES AVAILABLE',
-        'headline' => 'HAYAT 8: Standalone Villas by Dubai South',
-        'description' => 'The first standalone villa collection in HAYAT. 4, 5 and 6 bedrooms from AED 6.5M with 5% down and 30% after handover.',
-    ],
-];
+            'hayat' => [
+                'eyebrow' => 'NOW SELLING · ALL VILLA TYPES AVAILABLE',
+                'headline' => 'HAYAT 8: Standalone Villas by Dubai South',
+                'description' => 'The first standalone villa collection in HAYAT. 4, 5 and 6 bedrooms from AED 6.5M with 5% down and 30% after handover.',
+            ],
+        ];
 
-if (isset($adGroupContent[$adGroup])) {
-    $heroContent = $adGroupContent[$adGroup];
-}
+        if (isset($adGroupContent[$adGroup])) {
+            $heroContent = $adGroupContent[$adGroup];
+        }
 
         /*
         |--------------------------------------------------------------------------
@@ -1613,29 +1656,29 @@ if (isset($adGroupContent[$adGroup])) {
 | Dynamic Ad Group Hero Content
 |--------------------------------------------------------------------------
 */
-$adGroup = request()->query('ag');
+        $adGroup = request()->query('ag');
 
-$heroContent = [
-    'headline' => 'BAYN by ORA – Beachfront Villas & Mansions in Ghantoot',
-];
+        $heroContent = [
+            'headline' => 'BAYN by ORA – Beachfront Villas & Mansions in Ghantoot',
+        ];
 
-$adGroupContent = [
-    'bayn' => [
-        'headline' => 'BAYN by ORA – Beachfront Villas & Mansions in Ghantoot',
-    ],
+        $adGroupContent = [
+            'bayn' => [
+                'headline' => 'BAYN by ORA – Beachfront Villas & Mansions in Ghantoot',
+            ],
 
-    'yviews' => [
-        'headline' => 'Y Views at BAYN – Waterfront Villas & Mansions by ORA',
-    ],
+            'yviews' => [
+                'headline' => 'Y Views at BAYN – Waterfront Villas & Mansions by ORA',
+            ],
 
-    'ghantoot' => [
-        'headline' => 'Beach Villas for Sale in Ghantoot, Between Dubai & Abu Dhabi',
-    ],
-];
+            'ghantoot' => [
+                'headline' => 'Beach Villas for Sale in Ghantoot, Between Dubai & Abu Dhabi',
+            ],
+        ];
 
-if (isset($adGroupContent[$adGroup])) {
-    $heroContent = $adGroupContent[$adGroup];
-} 
+        if (isset($adGroupContent[$adGroup])) {
+            $heroContent = $adGroupContent[$adGroup];
+        }
 
         /*
         |--------------------------------------------------------------------------
