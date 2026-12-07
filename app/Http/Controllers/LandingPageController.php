@@ -38,10 +38,10 @@ class LandingPageController extends Controller
                     'type' => $property?->propertyType?->name ?? '',
                     'url' => $landingPage->landing_url,
 
-                    'image' => $property?->getFirstMediaUrl(
-                        'thumbnail',
-                        'thumbnail_avif'
-                    ) ?: null,
+                    'image' => \App\Support\MediaUrl::fromMedia(
+    $property?->getFirstMedia('thumbnail'),
+    'thumbnail_avif'
+),
                 ];
             });
 
