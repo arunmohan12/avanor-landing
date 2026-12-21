@@ -422,7 +422,7 @@ return $thankYouResponse();
             $request->ip(),
             $interestedIn,
             $purchaseTimeline
-        )->onQueue('default');
+        )->onQueue('landing-google-sheets');
 
     } catch (\Throwable $exception) {
         Log::error('Failed to queue Google Sheets lead sync.', [
@@ -793,7 +793,7 @@ return $thankYouResponse();
             $request->ip(),
             $validated['interested_in'],
             $purchaseTimeline
-        )->onQueue('default');
+        )->onQueue('landing-google-sheets');
 
     } catch (\Throwable $exception) {
 
