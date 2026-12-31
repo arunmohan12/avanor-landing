@@ -8,6 +8,8 @@ export default defineConfig({
         laravel({
             input: [
                 'resources/css/app.css',
+                'resources/css/property-directory.css',
+                'resources/js/property-directory.js',
                 'resources/js/app.js',
 
 
