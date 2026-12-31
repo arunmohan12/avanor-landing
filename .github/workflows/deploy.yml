@@ -1,3 +1,4 @@
+
 name: Deploy Avanor Landing
 
 on:
@@ -20,12 +21,24 @@ jobs:
       - name: Configure SSH
         shell: bash
         env:
-          DEPLOY_SSH_KEY: ${{ secrets.AVANOR_LANDING }}
+          DEPLOY_SSH_KEY_B64: ${{ secrets.DEPLOY_SSH_KEY_B64 }}
           DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
         run: |
+          set -e
+
           install -m 700 -d "$HOME/.ssh"
-          printf '%s\n' "$DEPLOY_SSH_KEY" > "$HOME/.ssh/id_ed25519"
+
+          if [[ -z "${DEPLOY_SSH_KEY_B64:-}" ]]; then
+            echo "::error::DEPLOY_SSH_KEY_B64 secret is missing or empty"
+            exit 1
+          fi
+
+          printf '%s' "$DEPLOY_SSH_KEY_B64" | base64 --decode > "$HOME/.ssh/id_ed25519"
           chmod 600 "$HOME/.ssh/id_ed25519"
+
+          ssh-keygen -y -f "$HOME/.ssh/id_ed25519" > /dev/null
+          echo "SSH private key decoded and validated."
+
           printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > "$HOME/.ssh/known_hosts"
           chmod 600 "$HOME/.ssh/known_hosts"
 
@@ -35,6 +48,8 @@ jobs:
           DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
           DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
         run: |
+          set -e
+
           if [[ -z "${DEPLOY_HOST:-}" ]]; then
             echo "::error::DEPLOY_HOST secret is missing or empty"
             exit 1
@@ -54,4 +69,10 @@ jobs:
           }
 
           echo "SSH key file exists."
-          ssh -p 22 -i "$HOME/.ssh/id_ed25519" -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes "$DEPLOY_USER@$DEPLOY_HOST" deploy
+
+          ssh -p 22 \
+            -i "$HOME/.ssh/id_ed25519" \
+            -o IdentitiesOnly=yes \
+            -o BatchMode=yes \
+            -o StrictHostKeyChecking=yes \
+            "$DEPLOY_USER@$DEPLOY_HOST" deploy
