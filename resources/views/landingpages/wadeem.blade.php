@@ -205,7 +205,7 @@ strip_tags($property->description ?? ''),
                 <!-- Down Payment -->
                 <div class="px-2 sm:px-4">
         <span class="block text-[11px] uppercase tracking-wider text-white mb-1">
-            Down Payment
+            Do Payment
         </span>
                     <span class="font-serif text-base sm:text-xl font-bold text-champagne-400">
             5%
